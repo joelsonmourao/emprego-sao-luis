@@ -1,5 +1,6 @@
 import { and, count, desc, eq, gt, ilike, inArray, isNull, like, lte, notInArray, or, type SQL } from "drizzle-orm";
 import { articles, authors, createPublicDatabase } from "@es/db";
+import { presentEditorialImages } from "./public-editorial-images";
 import { slLocalSlugMap } from "../data/sl-local-slug-map";
 import { guidesPendingReview, newsPendingFactCheck } from "../data/editorial-review-pending";
 import { getEditorialContentOverride } from "../data/editorial-content-overrides";
@@ -52,13 +53,14 @@ export async function listPublishedArticles(limit = 50, since?: Date, type?: Art
   const connection = createPublicDatabase(process.env.DATABASE_URL);
   const now = new Date();
   try {
-    return await connection.db
+    const items = await connection.db
       .select({ article: articles, authorName: authors.name })
       .from(articles)
       .innerJoin(authors, eq(articles.authorId, authors.id))
       .where(publishedWhere(now, since, type))
       .orderBy(desc(articles.publishedAt))
       .limit(limit);
+    return items.map((item) => ({ ...item, article: presentEditorialImages(item.article) }));
   } catch (error) {
     console.error("[articles.listPublishedArticles]", error instanceof Error ? error.message : error);
     return [];
@@ -111,7 +113,7 @@ export async function listPublishedArticlesPage(
       .orderBy(desc(articles.publishedAt))
       .limit(safeSize)
       .offset((current - 1) * safeSize);
-    return { items, total, page: current, pages, theme };
+    return { items: items.map((item) => ({ ...item, article: presentEditorialImages(item.article) })), total, page: current, pages, theme };
   } catch (error) {
     console.error("[articles.listPublishedArticlesPage]", error instanceof Error ? error.message : error);
     return { items: [], total: 0, page: 1, pages: 1, theme };
@@ -139,7 +141,7 @@ export async function findPublishedArticle(slug: string, type?: ArticleType | Ar
         )
       )
       .limit(1);
-    return result ?? null;
+    return result ? { ...result, article: presentEditorialImages(result.article) } : null;
   } catch (error) {
     console.error("[articles.findPublishedArticle]", error instanceof Error ? error.message : error);
     return null;
@@ -169,7 +171,7 @@ export async function findPublishedSlLocalByNumber(slug: string, type?: ArticleT
       .orderBy(desc(articles.updatedAt))
       .limit(1);
     if (!result || result.article.slug === slug) return null;
-    return result;
+    return { ...result, article: presentEditorialImages(result.article) };
   } catch (error) {
     console.error("[articles.findPublishedSlLocalByNumber]", error instanceof Error ? error.message : error);
     return null;
