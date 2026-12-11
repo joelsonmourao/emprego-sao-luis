@@ -1081,7 +1081,7 @@
           "category": "carreira",
           "editorialTheme": "quem tem experiência de trabalho informal em atendimento",
           "workingTitle": "Como apresentar experiência informal em atendimento durante uma entrevista",
-          "status": "DRAFT",
+          "status": "PLANNED",
           "qualityGate": "Exigir texto original e utilidade concreta, nenhuma afirmação factual sem fonte, título e slug inéditos, imagem com direitos verificados, revisão antes de publicar.",
           "slug": "atendimento-informal-evidencias-entrevista",
           "file": "editorial/2026-11-12/09h-atendimento-informal-evidencias-entrevista.md"
@@ -1151,7 +1151,7 @@
           "category": "carreira",
           "editorialTheme": "quem quer demonstrar Excel básico sem exagerar",
           "workingTitle": "Como demonstrar Excel básico em uma entrevista sem exagerar suas habilidades",
-          "status": "DRAFT",
+          "status": "PLANNED",
           "qualityGate": "Exigir texto original e utilidade concreta, nenhuma afirmação factual sem fonte, título e slug inéditos, imagem com direitos verificados, revisão antes de publicar.",
           "slug": "excel-basico-entrevista-evidencias-sem-exagero"
         },
@@ -1184,7 +1184,7 @@
           "category": "carreira",
           "editorialTheme": "quem realizou trabalho voluntário",
           "workingTitle": "Como apresentar trabalho voluntário em entrevistas com evidências reais",
-          "status": "DRAFT",
+          "status": "PLANNED",
           "qualityGate": "Exigir texto original e utilidade concreta, nenhuma afirmação factual sem fonte, título e slug inéditos, imagem com direitos verificados, revisão antes de publicar.",
           "slug": "trabalho-voluntario-evidencias-entrevista"
         },
@@ -1217,7 +1217,7 @@
           "category": "carreira",
           "editorialTheme": "quem teve vários contratos de curta duração",
           "workingTitle": "Evidências de contratos curtos na entrevista: como explicar sua trajetória",
-          "status": "DRAFT",
+          "status": "PLANNED",
           "qualityGate": "Exigir texto original e utilidade concreta, nenhuma afirmação factual sem fonte, título e slug inéditos, imagem com direitos verificados, revisão antes de publicar.",
           "slug": "contratos-curtos-entrevista-evidencias-trajetoria"
         },
@@ -1452,10 +1452,9 @@
           "category": "carreira",
           "editorialTheme": "quem trabalhou como autônomo e quer voltar à CLT",
           "workingTitle": "Currículo em dois formatos para quem trabalhou como autônomo e quer voltar à CLT: quando usar cada um",
-          "status": "DRAFT",
+          "status": "PLANNED",
           "qualityGate": "Exigir texto original e utilidade concreta, nenhuma afirmação factual sem fonte, título e slug inéditos, imagem com direitos verificados, revisão antes de publicar.",
-          "slug": "curriculo-trabalho-autonomo-retorno-clt-dois-formatos",
-          "draftFile": "editorial/2026-11-23/09h-curriculo-autonomo-retorno-clt.md"
+          "slug": "curriculo-trabalho-autonomo-retorno-clt-dois-formatos"
         },
         {
           "time": "13:00",
@@ -1486,10 +1485,9 @@
           "category": "carreira",
           "editorialTheme": "quem retorna após pausa para cuidar da família",
           "workingTitle": "Currículo em dois formatos para quem retorna após pausa para cuidar da família: quando usar cada um",
-          "status": "DRAFT",
+          "status": "PLANNED",
           "qualityGate": "Exigir texto original e utilidade concreta, nenhuma afirmação factual sem fonte, título e slug inéditos, imagem com direitos verificados, revisão antes de publicar.",
-          "slug": "retorno-cuidado-familia-curriculo-dois-formatos",
-          "draftFile": "editorial/2026-11-24/09h-retorno-cuidado-familia-curriculo-dois-formatos.md"
+          "slug": "retorno-cuidado-familia-curriculo-dois-formatos"
         },
         {
           "time": "13:00",
@@ -1497,10 +1495,9 @@
           "category": "setor_profissional",
           "editorialTheme": "assistente de compras",
           "workingTitle": "Três situações de entrevista para assistente de compras com exemplos ilustrativos",
-          "status": "DRAFT",
+          "status": "PLANNED",
           "qualityGate": "Exigir texto original e utilidade concreta, nenhuma afirmação factual sem fonte, título e slug inéditos, imagem com direitos verificados, revisão antes de publicar.",
-          "slug": "assistente-compras-entrevista-tres-situacoes-praticas",
-          "draftFile": "editorial/2026-11-24/13h-assistente-compras-entrevista-tres-situacoes-praticas.md"
+          "slug": "assistente-compras-entrevista-tres-situacoes-praticas"
         },
         {
           "time": "17:00",
