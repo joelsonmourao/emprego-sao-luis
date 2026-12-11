@@ -12,6 +12,7 @@ import { getEditorialPortalMode } from "../../lib/portal-modes";
 import { rewriteJobBoardLinksForPortal } from "../../lib/portal-content-rewrite";
 import { normalizeEditorialHtml } from "@es/shared";
 import { getEditorialContentOverride } from "../../data/editorial-content-overrides";
+import { reviewedConferenciaGuide } from "../../data/editorial-review-conferencia";
 import { isEditorialReviewPending } from "../../data/editorial-review-pending";
 import { findAutoEditorialArticle } from "../../lib/auto-editorial";
 import { getRuntimeSiteUrl, resolveCanonicalUrl, resolvePublicHttpUrl } from "../../lib/canonical-url";
@@ -44,7 +45,9 @@ const effectiveCoverCaption = coverMetadata?.caption ?? article.coverImageCaptio
 const effectiveCoverCredit = coverMetadata?.credit ?? article.coverImageCredit;
 const effectiveCoverWidth = coverMetadata?.width ?? article.coverImageWidth ?? 1200;
 const effectiveCoverHeight = coverMetadata?.height ?? article.coverImageHeight ?? 675;
-const editorialOverride = getEditorialContentOverride(article.slug);
+const editorialOverride = article.slug === reviewedConferenciaGuide.slug
+  ? reviewedConferenciaGuide
+  : getEditorialContentOverride(article.slug);
 const editorialNoindex = isEditorialReviewPending(article.type, article.slug) && !editorialOverride;
 const normalizedHtml = normalizeEditorialHtml(editorialOverride?.contentHtml ?? article.contentHtml, { baseHeadingLevel: 2 });
 const contentHtml = portal.enabled ? rewriteJobBoardLinksForPortal(normalizedHtml) : normalizedHtml;
