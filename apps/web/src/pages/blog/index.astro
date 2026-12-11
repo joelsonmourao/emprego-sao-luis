@@ -23,6 +23,7 @@ const { items, total, page: current, pages, theme } = await listPublishedArticle
   true // exibir somente guias indexáveis e revisados durante a análise do AdSense
 );
 const portal = await getEditorialPortalMode();
+const editorialDate = new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium", timeZone: "America/Fortaleza" });
 const automatic = listAutoEditorialArticles(3).filter((item) => !items.some(({ article }) => article.slug === item.slug));
 const themeMeta = theme ? EDITORIAL_BLOG_THEMES[theme as EditorialBlogTheme] : null;
 const featuredGuide = current === 1 && !theme ? items[0] : undefined;
@@ -60,15 +61,17 @@ const heroDescription = themeMeta
     <div class="es-container">
       <Breadcrumbs items={[{ name: "Início", url: "/" }, { name: "Guias", url: "/blog" }, ...(themeMeta ? [{ name: themeMeta.label }] : [])]} />
       {current === 1 && !theme && automatic.length > 0 && (
-        <section class="mt-8" aria-label="Novos guias com revisão automatizada">
-          <h2 class="font-display text-2xl font-black">Novos guias gratuitos</h2>
+        <section class="mt-8" aria-label="Guias da redação com revisão automatizada">
+          <h2 class="font-display text-2xl font-black">Guias da redação</h2>
           <p class="mt-2 text-sm text-[var(--text-secondary)]">Publicações programadas e verificadas por critérios automáticos de estrutura, fontes e conteúdo. A verificação automática não substitui a checagem humana de fatos.</p>
-          <ul class="mt-5 grid gap-4 md:grid-cols-2">
+          <ul class="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {automatic.map(item => (
-              <li class="es-card es-premium-article-card es-blog-story-card overflow-hidden">
-                <a href={`/blog/${item.slug}`} class="block">
-                  <img src={item.coverImageUrl} alt={item.coverImageAlt} width="600" height="338" loading="lazy" decoding="async" class="es-premium-card-image h-44 w-full object-cover" />
-                  <span class="block p-4 font-display text-xl font-black">{item.title}</span>
+              <li class="es-card es-premium-article-card overflow-hidden border-t-4 border-t-[var(--brand-primary)]">
+                <a href={`/blog/${item.slug}`} class="flex h-full flex-col gap-3 p-5 sm:p-6">
+                  <time datetime={item.publishedAt} class="es-kicker">{editorialDate.format(new Date(item.publishedAt))}</time>
+                  <strong class="font-display text-xl font-black leading-tight">{item.title}</strong>
+                  <span class="text-sm leading-relaxed text-[var(--text-secondary)]">{item.excerpt}</span>
+                  <span class="mt-auto pt-1 text-sm font-bold text-[var(--brand-primary)]" aria-hidden="true">Ler guia ↗</span>
                 </a>
               </li>
             ))}

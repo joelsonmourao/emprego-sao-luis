@@ -48,10 +48,11 @@ jobs:
         run: |
           git config user.name "es-editorial-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/web/src/data/auto-editorial-manifest.json apps/web/public/covers/auto-editorial/ editorial/automation-report.json
+          git add apps/web/src/data/auto-editorial-manifest.json apps/web/public/covers/auto-editorial/
           if git diff --cached --quiet; then
             echo "Sem novos artigos aprovados — nenhum commit."
           else
+            git add editorial/automation-report.json
             git commit -m "editorial(auto): posts e imagens validados"
             git push origin HEAD:codex/admin-negocio-completo
           fi
