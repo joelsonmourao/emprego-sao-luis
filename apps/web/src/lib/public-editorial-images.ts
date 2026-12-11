@@ -18,8 +18,12 @@ export function shouldHideEditorialImage(slug: string, url?: string | null): boo
   const original = /^\/covers\/(?:sl-local|adsense-quality)\/([a-z0-9-]+)\.webp$/.exec(path);
   if (!original) return false;
   if (original[1] !== slug) return true;
-  // The cover reads “VAGA LOCAL”. The article is orientation without an opening.
-  return path === "/covers/sl-local/vagas-hotelaria-temporada-sao-luis.webp";
+  // These two illustrations read “VAGA LOCAL”; both texts are career guidance,
+  // not a specific public opening with a way to apply.
+  return (
+    path === "/covers/sl-local/vagas-hotelaria-temporada-sao-luis.webp" ||
+    path === "/covers/sl-local/vaga-sazonal-comercio-sao-luis.webp"
+  );
 }
 
 type ImageFields = {
