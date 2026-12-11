@@ -14,8 +14,13 @@ describe("capas editoriais públicas", () => {
     expect(shouldHideEditorialImage("guia", url)).toBe(hide);
   });
 
-  it("não trata a orientação de hotelaria como uma vaga aberta", () => {
-    const slug = "vagas-hotelaria-temporada-sao-luis";
+  it.each([
+    "vagas-estoque-logistica-sao-luis",
+    "vagas-hotelaria-temporada-sao-luis",
+    "vagas-call-center-sao-luis",
+    "vaga-recepcionista-clinica-sao-luis",
+    "vaga-sazonal-comercio-sao-luis"
+  ])("não trata o guia %s como uma vaga aberta", (slug) => {
     expect(shouldHideEditorialImage(slug, "/covers/sl-local/" + slug + ".webp")).toBe(true);
   });
 
