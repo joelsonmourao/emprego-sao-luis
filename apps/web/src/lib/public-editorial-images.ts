@@ -3,6 +3,14 @@
  * information. Keep the files and scheduling records, not the article image.
  * The owned static catalogues carry their article slug in the asset path.
  */
+const nonVacancyIllustrations = new Set([
+  "vagas-estoque-logistica-sao-luis",
+  "vagas-hotelaria-temporada-sao-luis",
+  "vagas-call-center-sao-luis",
+  "vaga-recepcionista-clinica-sao-luis",
+  "vaga-sazonal-comercio-sao-luis"
+]);
+
 export function shouldHideEditorialImage(slug: string, url?: string | null): boolean {
   if (!url) return false;
   let parsed: URL;
@@ -18,12 +26,9 @@ export function shouldHideEditorialImage(slug: string, url?: string | null): boo
   const original = /^\/covers\/(?:sl-local|adsense-quality)\/([a-z0-9-]+)\.webp$/.exec(path);
   if (!original) return false;
   if (original[1] !== slug) return true;
-  // These two illustrations read “VAGA LOCAL”; both texts are career guidance,
-  // not a specific public opening with a way to apply.
-  return (
-    path === "/covers/sl-local/vagas-hotelaria-temporada-sao-luis.webp" ||
-    path === "/covers/sl-local/vaga-sazonal-comercio-sao-luis.webp"
-  );
+  // Each of these illustrations reads “VAGA LOCAL”; the matching public
+  // article is guidance, without an open position or application channel.
+  return path.startsWith("/covers/sl-local/") && nonVacancyIllustrations.has(slug);
 }
 
 type ImageFields = {
