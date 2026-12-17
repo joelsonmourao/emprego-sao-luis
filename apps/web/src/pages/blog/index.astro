@@ -59,22 +59,6 @@ const heroDescription = themeMeta
   <section class="es-section pt-0">
     <div class="es-container">
       <Breadcrumbs items={[{ name: "Início", url: "/" }, { name: "Guias", url: "/blog" }, ...(themeMeta ? [{ name: themeMeta.label }] : [])]} />
-      {current === 1 && !theme && automatic.length > 0 && (
-        <section class="mt-8" aria-label="Novos guias com revisão automatizada">
-          <h2 class="font-display text-2xl font-black">Novos guias gratuitos</h2>
-          <p class="mt-2 text-sm text-[var(--text-secondary)]">Publicações programadas e verificadas por critérios automáticos de estrutura, fontes e conteúdo. A verificação automática não substitui a checagem humana de fatos.</p>
-          <ul class="mt-5 grid gap-4 md:grid-cols-2">
-            {automatic.map(item => (
-              <li class="es-card es-premium-article-card es-blog-story-card overflow-hidden">
-                <a href={`/blog/${item.slug}`} class="block">
-                  <img src={item.coverImageUrl} alt={item.coverImageAlt} width="600" height="338" loading="lazy" decoding="async" class="es-premium-card-image h-44 w-full object-cover" />
-                  <span class="block p-4 font-display text-xl font-black">{item.title}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
       <nav class="es-premium-tabs mt-7 flex flex-wrap gap-2" aria-label="Temas do blog">
         <a class={`rounded-full border px-4 py-2 text-sm font-semibold ${!theme ? "bg-[var(--brand-primary)] text-white border-transparent" : "bg-white text-[var(--text-secondary)] border-[var(--brand-border)]"}`} href="/blog">Todos</a>
         {(Object.keys(EDITORIAL_BLOG_THEMES) as EditorialBlogTheme[]).map((key) => (
@@ -131,13 +115,13 @@ const heroDescription = themeMeta
                   <img
                     src={article.coverImageUrl}
                     alt={article.coverImageAlt ?? article.title}
-                    class="es-premium-card-image es-blog-story-cover h-48 w-full object-cover"
+                    class="es-premium-card-image es-blog-story-cover h-36 w-full object-cover"
                     width="640" height="360" loading="lazy" decoding="async"
                   />
                 )}
-                <div class="p-6">
+                <div class="p-4">
                   <p class="es-kicker">{article.type === "DATA_REPORT" ? "Relatório" : "Guia"}</p>
-                  <a class="es-premium-story-title font-display mt-2 block text-2xl font-black leading-tight" href={`/blog/${article.slug}`}>{article.title}</a>
+                  <a class="es-premium-story-title font-display mt-2 block text-xl font-bold leading-tight" href={`/blog/${article.slug}`}>{article.title}</a>
                   <p class="mt-3 text-[var(--es-muted)]">{article.excerpt}</p>
                   <p class="mt-4 text-xs text-[var(--es-muted)]">Por {authorName}</p>
                 </div>
@@ -146,6 +130,22 @@ const heroDescription = themeMeta
           </ul>
           <Pagination current={current} pages={pages} hrefForPage={pageUrl} />
         </>
+      )}
+      {current === 1 && !theme && automatic.length > 0 && (
+        <section class="mt-10" aria-label="Novos guias com revisão automatizada">
+          <h2 class="font-display text-2xl font-black">Novos guias gratuitos</h2>
+          <p class="mt-2 text-sm text-[var(--text-secondary)]">Publicações programadas e verificadas por critérios automáticos de estrutura, fontes e conteúdo. A verificação automática não substitui a checagem humana de fatos.</p>
+          <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {automatic.map(item => (
+              <li class="es-card es-premium-article-card es-blog-story-card overflow-hidden">
+                <a href={`/blog/${item.slug}`} class="block">
+                  <img src={item.coverImageUrl} alt={item.coverImageAlt} width="600" height="338" loading="lazy" decoding="async" class="es-premium-card-image h-32 w-full object-cover" />
+                  <span class="block p-4 font-display text-lg font-bold">{item.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </div>
   </section>
