@@ -13,7 +13,11 @@ interface Props {
 
 const { slug, showContactForm = slug === "contato" } = Astro.props;
 const page = await getInstitutionalPage(slug);
-const contentHtml = normalizeEditorialHtml(page.contentHtml, { baseHeadingLevel: 2 });
+// Preserve custom institutional content; correct only the exact legacy overbroad warning.
+const rawContentHtml = slug === "seguranca-candidatos"
+  ? page.contentHtml.replace("Nunca pague para participar de processo seletivo.", "Não pague para garantir contratação nem atenda cobranças informais.")
+  : page.contentHtml;
+const contentHtml = normalizeEditorialHtml(rawContentHtml, { baseHeadingLevel: 2 });
 const sent = Astro.url.searchParams.get("sent") === "1";
 const protocol = Astro.url.searchParams.get("protocolo");
 const error = Astro.url.searchParams.get("error");
@@ -40,6 +44,19 @@ const categories = [
       <p class="es-kicker mt-6">Institucional</p>
       <h1 class="font-display mt-2 text-4xl font-black sm:text-5xl">{page.title}</h1>
       <div class="es-prose mt-8 rounded-3xl border border-[var(--brand-border)] bg-[var(--brand-surface)] p-6 sm:p-8" set:html={contentHtml} />
+      {slug === "seguranca-candidatos" && (
+        <section class="es-prose mt-8 max-w-none" aria-label="Verificação de cobranças em seletivos">
+          <h2>Taxa de inscrição em seletivo no Maranhão: como conferir?</h2>
+          <p>Uma cobrança por WhatsApp para garantir emprego deve ser tratada como sinal de fraude. Uma taxa formal prevista nas regras de um processo seletivo específico, porém, exige outra verificação: consulte as normas no site da instituição, sem usar o link recebido por mensagem.</p>
+          <p>Por exemplo, o <a href="https://seletivos.fiema.org.br/central-de-ajuda">IEL Maranhão</a> informa que alguns de seus seletivos têm taxa prevista e que o pagamento, quando aplicável, é gerado na área do próprio inscrito. A instituição não cobra por WhatsApp. Isso não significa que qualquer cobrança em nome do IEL seja legítima.</p>
+          <ol>
+            <li>Localize o seletivo diretamente no domínio oficial e confira cargo, cidade e prazo.</li>
+            <li>Leia as normas e confira se a taxa e o valor estão expressamente previstos.</li>
+            <li>Se houver divergência ou pedido para pagar por mensagem, interrompa e procure o atendimento oficial.</li>
+          </ol>
+          <p>A <a href="https://portal.febraban.org.br/noticia/4449/pt-br/">Febraban</a> alerta também sobre falsos cursos e exames usados como pretexto para cobrar de candidatos. Veja nosso <a href="/blog/golpe-vaga-emprego-sao-luis">guia de prevenção de golpes antes do Pix</a> para outras verificações. O Empregos São Luís não cobra pela leitura de seus conteúdos nem garante contratação.</p>
+        </section>
+      )}
       {slug === "politica-editorial" && (
         <section class="es-prose mt-8 max-w-none" aria-label="Critérios para artigos do portal">
           <h2>O que torna um artigo útil neste portal</h2>
