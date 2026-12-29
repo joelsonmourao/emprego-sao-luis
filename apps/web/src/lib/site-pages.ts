@@ -2,6 +2,7 @@ import { createDatabase, settings } from "@es/db";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { INSTITUTIONAL_DEFAULTS_HTML } from "./institutional-defaults";
+import { jobBoardPublicGate } from "./job-board-gate";
 
 export const INSTITUTIONAL_SLUGS = [
   "quem-somos",
@@ -191,6 +192,50 @@ const defaults: Record<InstitutionalSlug, InstitutionalPage> = {
   }
 };
 
+const editorialInstitutionalCopy = {
+  "quem-somos": {
+    contentHtml: `
+<p>O <strong>Empregos São Luís</strong> é um portal editorial independente de notícias, carreira e orientação profissional para São Luís, a Região Metropolitana e o Maranhão. A leitura dos guias é gratuita.</p>
+<h2>O que está disponível hoje?</h2>
+<p>O quadro público de vagas, os filtros de cidades e empresas e os alertas de candidatura estão temporariamente pausados. Continuam disponíveis as <a href="/noticias">notícias</a>, os <a href="/blog">guias de carreira</a> e as orientações de <a href="/seguranca-candidatos">segurança para candidatos</a>. Não apresentamos artigos informativos como ofertas de emprego abertas.</p>
+<h2>Onde procurar oportunidades de trabalho?</h2>
+<p>Para pesquisar vagas compatíveis com seu perfil, consulte o <a href="https://www.gov.br/pt-br/servicos/buscar-emprego-no-sistema-nacional-de-emprego-sine">serviço oficial do Sine</a> e o <a href="https://www.trabalho.ma.gov.br/programas-ou-campanhas/sistema-nacional-de-emprego-sine">Sine do Maranhão</a>. Atualize seus dados profissionais e a região em que pode trabalhar. Antes de enviar o currículo, confira o anúncio original, o local de trabalho, os requisitos e o prazo da inscrição.</p>
+<h2>Como produzimos as informações</h2>
+<p>Organizamos guias com orientações práticas e notícias com fontes identificadas. Saiba como avaliamos as informações na <a href="/politica-fontes">política de fontes</a> e os critérios de publicação na <a href="/politica-editorial">política editorial</a>. O portal não é agência de recrutamento, não realiza seleção e não garante emprego.</p>
+<h2>Contato e correções</h2>
+<p>Se encontrar informação incorreta ou desatualizada, informe a URL e a fonte que permite corrigir o erro pelo <a href="/contato">formulário oficial</a>. Consulte também a <a href="/politica-correcoes">política de correções</a> e a página da <a href="/redacao">redação</a>. Não envie senhas nem documentos pessoais para pedir uma correção.</p>
+<p>Nosso canal no Instagram é <a href="https://www.instagram.com/empregosaoluis/" target="_blank" rel="noopener">@empregosaoluis</a>.</p>
+`,
+    metaDescription: "Conheça o portal editorial Empregos São Luís: notícias, carreira, fontes e guias gratuitos para candidatos no Maranhão."
+  },
+  sobre: {
+    contentHtml: `
+<p>O Empregos São Luís é dedicado à informação sobre carreira e mercado de trabalho na região de São Luís e no Maranhão. O quadro de vagas está temporariamente pausado; os conteúdos editoriais continuam disponíveis.</p>
+<h2>Como usar o portal</h2>
+<ul>
+<li>Para se preparar para seleção, consulte os <a href="/blog">guias de currículo e entrevista</a>.</li>
+<li>Para entender movimentações do mercado local, acompanhe as <a href="/noticias">notícias</a> e confira as datas e fontes de cada texto.</li>
+<li>Antes de encaminhar dados a um recrutador, consulte as orientações de <a href="/seguranca-candidatos">segurança</a>.</li>
+</ul>
+<p>Conheça nossa <a href="/quem-somos">identidade, finalidade e canais oficiais</a> ou envie sugestões à <a href="/redacao">redação</a>.</p>
+`,
+    metaDescription: "Saiba como usar os guias gratuitos, notícias e orientações de carreira do Empregos São Luís."
+  }
+} as const;
+
+/** Display accurate legacy institutional copy while the public job board is paused.
+ * Preserve explicitly edited pages, metadata and all URLs; do not persist changes.
+ */
+export function adaptInstitutionalPageForEditorialMode(page: InstitutionalPage, paused: boolean): InstitutionalPage {
+  if (!paused || (page.slug !== "quem-somos" && page.slug !== "sobre")) return page;
+  const copy = editorialInstitutionalCopy[page.slug];
+  return {
+    ...page,
+    contentHtml: page.contentHtml.trim() === defaults[page.slug].contentHtml.trim() ? copy.contentHtml : page.contentHtml,
+    metaDescription: page.metaDescription === defaults[page.slug].metaDescription ? copy.metaDescription : page.metaDescription
+  };
+}
+
 export async function getInstitutionalPages(): Promise<Record<InstitutionalSlug, InstitutionalPage>> {
   if (!process.env.DATABASE_URL) return defaults;
   const connection = createDatabase(process.env.DATABASE_URL);
@@ -213,7 +258,10 @@ export async function getInstitutionalPages(): Promise<Record<InstitutionalSlug,
 
 export async function getInstitutionalPage(slug: InstitutionalSlug): Promise<InstitutionalPage> {
   const pages = await getInstitutionalPages();
-  return pages[slug];
+  const page = pages[slug];
+  if (slug !== "quem-somos" && slug !== "sobre") return page;
+  const gate = await jobBoardPublicGate();
+  return adaptInstitutionalPageForEditorialMode(page, gate.paused);
 }
 
 export async function saveInstitutionalPages(pages: Partial<Record<InstitutionalSlug, InstitutionalPage>>) {
