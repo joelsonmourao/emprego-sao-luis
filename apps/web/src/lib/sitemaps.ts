@@ -20,6 +20,7 @@ import {
   staticPathAllowedWhenPortalEditorial
 } from "./portal-modes";
 import { getInstitutionalPages, type InstitutionalSlug } from "./site-pages";
+import { listGoogleNewsSitemapArticles } from "./google-news-sitemap";
 
 function jobHasIndexableApplicationChannel(row: {
   applicationUrl: string | null;
@@ -246,6 +247,10 @@ export async function listSitemapManifest() {
   const files: Array<{ slug: string; loc: string; lastmod?: string; count: number }> = [];
   for (const category of categories) {
     const entries = await listSitemapEntries(category);
+    if (category === "news") {
+      const recent = await listGoogleNewsSitemapArticles(entries, siteUrl);
+      if (recent.length) files.push({ slug: "google-news.xml", loc: new URL("/sitemap-news.xml", siteUrl).toString(), count: recent.length });
+    }
     const chunks = entries.length ? [entries] : [];
     if (category === "jobs" || category === "blog" || category === "news") {
       const size = 1000;
@@ -271,6 +276,5 @@ export async function listSitemapManifest() {
       files.push(file);
     });
   }
-  files.push({ slug: "google-news.xml", loc: new URL("/sitemap-news.xml", siteUrl).toString(), count: 0 });
   return files;
 }
