@@ -4,6 +4,47 @@ export type EditorialContentOverride = {
 };
 
 const overrides: Record<string, EditorialContentOverride> = {
+  "estagio-administrativo-sem-experiencia-formal": {
+    reviewedAt: "2026-12-31",
+    contentHtml: `
+      <p><strong>Fontes consultadas em 31 de dezembro de 2026.</strong> Este é um guia de candidatura, não um anúncio nem uma promessa de vaga aberta.</p>
+      <p><strong>Como encontrar estágio administrativo em São Luís sem experiência?</strong> Procure processos de estágio nos canais oficiais, filtre pelo município, curso e turno e apresente projetos acadêmicos verdadeiros em vez de um emprego que nunca exerceu. Confira com sua instituição se a atividade é compatível com seu curso antes de aceitar.</p>
+      <h2>Onde procurar estágio administrativo em São Luís</h2>
+      <ol>
+      <li>Acesse o <a href="https://carreiras.iel.org.br/MA" target="_blank" rel="noopener noreferrer">IEL Maranhão</a>. Use a busca por nome de vaga e os filtros de localização, tipo de oportunidade e curso. Comece por “administrativo” ou “Administração” e confira São Luís/MA, pois a plataforma também lista outros municípios. Mantenha os dados de estudante atualizados; o <a href="https://www.ielcarreiras.com.br/atendimento" target="_blank" rel="noopener noreferrer">atendimento do IEL/MA</a> explica que o cadastro depende da compatibilidade da seleção e não garante estágio.</li>
+      <li>No <a href="https://ciee.org.br/conheca-o-ciee/fale-com-o-ciee/perguntas-frequentes/" target="_blank" rel="noopener noreferrer">CIEE</a>, consulte as instruções do cadastro estudantil e acompanhe as oportunidades compatíveis. Acesse os detalhes da oferta para confirmar local, curso, semestre, disponibilidade e prazo. Resultados antigos de pesquisa podem apontar para vagas que já encerraram.</li>
+      <li>Consulte o setor de estágio de sua escola, faculdade ou curso técnico, assim como o portal oficial da organização recrutadora. Para seleções de órgãos públicos, confira o edital, cronograma e canal de inscrição divulgado pelo próprio órgão; uma publicação em rede social não substitui esse documento.</li>
+      </ol>
+      <p>Não basta encontrar “Administração” no título. Confira se seu curso e período são aceitos, se o local é São Luís e se os horários permitem chegar às aulas. Para comparar o gasto mensal de transporte a partir de sua tarifa e de suas viagens, utilize a <a href="/ferramentas/custo-deslocamento">calculadora de custo de deslocamento</a>. Nenhuma das fontes acima equivale a garantia de entrevista, contratação ou vaga aberta hoje.</p>
+      <p>Quem procura estágio administrativo frequentemente encontra anúncios que pedem conhecimentos em planilhas, organização de arquivos, atendimento e comunicação. A palavra “experiência” pode assustar estudantes no primeiro processo seletivo, mas existe uma diferença importante entre mostrar uma habilidade desenvolvida em atividades acadêmicas e fingir que já trabalhou em um departamento administrativo.</p>
+      <p>Um estágio é uma oportunidade de aprendizagem, e não um cargo que exige conhecimento prévio de todas as rotinas da empresa. A <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm" target="_blank" rel="noopener noreferrer">Lei do Estágio, nº 11.788/2008</a> define o estágio como ato educativo escolar supervisionado. Ela também trata de requisitos como matrícula, termo de compromisso e compatibilidade das atividades com o curso. A seleção concreta pode ter exigências adicionais legítimas, descritas no anúncio.</p>
+      <h2>Transforme estudos em evidências concretas</h2>
+      <p>Revise trabalhos de escola, faculdade ou curso técnico que envolveram organização de informações. Você ajudou a preparar um cronograma, montou uma planilha, registrou gastos fictícios de um projeto ou apresentou dados em sala? Essas tarefas podem demonstrar competências transferíveis, desde que sejam descritas como atividades de estudo.</p>
+      <p>Por exemplo, escreva “Projeto acadêmico: organização de cronograma e controle de entregas em planilha”, caso isso tenha acontecido. Não use “assistente administrativo na empresa X” se não houve contratação ou estágio naquela empresa. O recrutador poderá pedir que você explique o exercício; prepare-se para dizer como começou, o que fez e o resultado observado.</p>
+      <h2>Leia a descrição antes de preparar respostas</h2>
+      <p>Divida o anúncio em quatro partes: tarefas, ferramentas, carga horária e local. Marque aquilo que você conhece, o que sabe parcialmente e o que ainda precisa aprender. Uma pessoa que usa fórmulas simples de planilha não deve afirmar conhecimento avançado de relatórios automatizados. Da mesma forma, ter organizado arquivos para um evento não significa conhecer o sistema documental de uma empresa.</p>
+      <p>Ao conversar com o recrutador, diga o que você aprendeu e como pretende avançar. Uma resposta honesta pode ser: “Uso planilhas para listas e filtros; ainda não conheço o programa da empresa, mas consigo aprender com orientação e praticar com dados de teste”.</p>
+      <h2>Um exercício com dados inventados</h2>
+      <p>Monte uma pequena tabela com dez pedidos fictícios, uma data de recebimento, uma coluna de responsável e um campo de situação. Crie filtros para localizar itens atrasados, corrija uma duplicidade proposital e registre o que mudou. Use nomes fictícios e nenhum dado de cliente real.</p>
+      <p>Depois prepare um relato de um minuto: qual problema você queria resolver, como organizou os dados, qual erro encontrou e como verificou o resultado. Esse relato será mais útil que uma lista de adjetivos como “dinâmico, proativo e comunicativo”.</p>
+      <h2>Confira a natureza da oportunidade</h2>
+      <p>Antes de aceitar, confirme se a vaga é realmente estágio, qual instituição de ensino estará envolvida e quem fará a supervisão. A <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm" target="_blank" rel="noopener noreferrer">Lei nº 11.788/2008</a> prevê um termo de compromisso e estabelece parâmetros de jornada, que dependem da modalidade de ensino. Evite aceitar uma função apresentada como estágio quando as atribuições e a supervisão não estão claras.</p>
+      <p>Pergunte também sobre deslocamento, rotina, bolsa quando aplicável e condições descritas pela instituição. Para estágios não obrigatórios existem regras específicas; confira a modalidade e os documentos com sua instituição, sem pressupor que toda oferta tem as mesmas condições.</p>
+      <h2>Prepare perguntas para a entrevista</h2>
+      <p>Quais atividades serão acompanhadas pelo supervisor? Quais ferramentas o estagiário aprenderá? Como serão registradas as tarefas? A organização realiza orientação inicial? Existe compatibilidade entre a jornada e suas aulas? Essas perguntas mostram atenção ao caráter formativo.</p>
+      <p>Se não souber responder a uma pergunta técnica, descreva o que conhece e peça esclarecimento. Não confunda insegurança momentânea com necessidade de criar uma história profissional que não existe.</p>
+      <h2>Perguntas frequentes de quem busca o primeiro estágio administrativo</h2>
+      <h3>Preciso trabalhar antes para conseguir meu primeiro estágio?</h3>
+      <p>Não existe uma regra geral de experiência profissional prévia para a prática de estágio. Cada seleção pode estabelecer critérios compatíveis com o estágio e o curso. Se o edital não exige experiência, demonstre habilidades com projetos escolares, voluntariado ou exercícios verdadeiros, informando o contexto de cada um.</p>
+      <h3>O cadastro no IEL ou CIEE garante que vou ser chamado?</h3>
+      <p>Não. Acompanhe a situação pelo canal do processo e mantenha seu perfil atualizado. Guarde o código ou URL da vaga, a data e a versão do currículo no <a href="/ferramentas/controle-candidaturas">controle de candidaturas</a>, sem guardar CPF, senhas ou documentos na ferramenta.</p>
+      <h3>Como conferir bolsa, jornada e documentação?</h3>
+      <p>A <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm" target="_blank" rel="noopener noreferrer">Lei do Estágio (artigos 3, 10 e 12)</a> exige matrícula e frequência regulares, compatibilidade das atividades e termo de compromisso. Para ensino superior, educação profissional de nível médio e ensino médio regular, a regra geral de jornada é até 6 horas por dia e 30 por semana, com exceções legais. Se o estágio é não obrigatório, bolsa ou outra contraprestação e auxílio-transporte são obrigatórios. Antes de começar, confira a modalidade, o supervisor, as atividades e as condições escritas com a instituição de ensino.</p>
+      <p>Para quem também procura oportunidades de emprego formal fora do estágio, consulte o <a href="/guias/emprego-sine-maranhao">guia de serviços oficiais do SINE Maranhão</a>. O objetivo deste artigo é específico: ajudar o estudante a localizar o canal de estágio e demonstrar o que sabe sem inventar experiência profissional.</p>
+      <p><strong>Conclusão:</strong> o estudante não precisa fabricar experiências para demonstrar organização e capacidade de aprender. Projetos verdadeiros, exercícios transparentes e leitura cuidadosa do termo de estágio ajudam a apresentar uma candidatura coerente.</p>
+    `.trim()
+  },
+
   "busca-emprego-sao-luis-2026": {
     reviewedAt: "2026-10-12",
     contentHtml: `
