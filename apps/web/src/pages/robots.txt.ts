@@ -29,8 +29,8 @@ export const GET: APIRoute = ({ site }) => {
     "Disallow: /confirmar-alerta",
     "Disallow: /descadastrar",
     "Disallow: /*?*preview=",
-    `Sitemap: ${new URL("/sitemap.xml", site)}`,
-    `Sitemap: ${new URL("/sitemap-news.xml", site)}`
+    // The root sitemap index advertises Google News only when eligible.
+    `Sitemap: ${new URL("/sitemap.xml", site)}`
   ];
   return new Response(`${lines.join("\n")}\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
 };

@@ -150,6 +150,13 @@ const homeDescription = portalEditorial
                     <span>Explorar conteúdo <span aria-hidden="true">↗</span></span>
                   </span>
                 </a>
+              ) : featuredGuide ? (
+                <a class="es-magazine-text-feature" href={articlePublicPath(featuredGuide.article.type, featuredGuide.article.slug)}>
+                  <span class="es-kicker">LEITURA EM DESTAQUE</span>
+                  <strong class="font-display">{featuredGuide.article.title}</strong>
+                  {featuredGuide.article.excerpt && <span class="es-magazine-text-description">{featuredGuide.article.excerpt}</span>}
+                  <span class="es-magazine-text-action" aria-hidden="true">Ler guia ↗</span>
+                </a>
               ) : (
                 <div class="es-magazine-cover-fallback">
                   <span>ES / Editorial</span>
@@ -187,7 +194,7 @@ const homeDescription = portalEditorial
                 <a href={articlePublicPath(featuredNews.article.type, featuredNews.article.slug)}>
                   {featuredNews.article.coverImageUrl ? (
                     <img src={featuredNews.article.coverImageUrl} alt={featuredNews.article.coverImageAlt ?? featuredNews.article.title} width="850" height="510" loading="lazy" decoding="async" />
-                  ) : <div class="es-magazine-news-placeholder" aria-hidden="true">ES / NOTÍCIAS</div>}
+                  ) : null}
                   <div class="es-magazine-news-feature-content">
                     <p>NOTÍCIA EM DESTAQUE</p>
                     <h3 class="font-display">{featuredNews.article.title}</h3>
@@ -262,7 +269,7 @@ const homeDescription = portalEditorial
                 {blogArticles.slice(1).map(({ article }, index) => (
                   <article class="es-magazine-guide-small">
                     <a href={articlePublicPath(article.type, article.slug)}>
-                      {article.coverImageUrl ? <img src={article.coverImageUrl} alt={article.coverImageAlt ?? article.title} width="168" height="138" loading="lazy" decoding="async" /> : <div class="es-magazine-guide-placeholder" aria-hidden="true">ES</div>}
+                      {article.coverImageUrl ? <img src={article.coverImageUrl} alt={article.coverImageAlt ?? article.title} width="168" height="138" loading="lazy" decoding="async" /> : null}
                       <div>
                         <span>LEITURA 0{index + 2}</span>
                         <h3 class="font-display">{article.title}</h3>

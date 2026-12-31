@@ -1494,3 +1494,29 @@ main article .es-prose a { text-decoration-thickness: 1px; text-underline-offset
   .es-blog-feature-visual img, .es-blog-feature-fallback { min-height: 0; aspect-ratio: 16 / 10; }
   .es-blog-feature-content { padding: 1.5rem; }
 }
+
+/* Editorial text treatments for pieces without an informative photo. */
+.es-magazine-text-feature {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1.35rem, 4vw, 2.75rem);
+  border: 1px solid var(--brand-border);
+  border-top: .35rem solid var(--brand-primary);
+  border-radius: .45rem 2rem .45rem .45rem;
+  color: var(--text-primary);
+  background: var(--brand-surface);
+  box-shadow: var(--es-shadow);
+}
+.es-magazine-text-feature > strong {
+  font-size: clamp(1.6rem, 5vw, 3.05rem);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+.es-magazine-text-description { color: var(--text-secondary); }
+.es-magazine-text-action { color: var(--brand-primary); font-weight: 850; }
+.es-magazine-text-feature:hover .es-magazine-text-action { text-decoration: underline; }
+.es-magazine-guide-small > a:not(:has(img)) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+}
