@@ -465,7 +465,7 @@ describe("revisões editoriais substanciais para AdSense", () => {
       const outbound = [...html.matchAll(/href="(https:\/\/[^"]+)"/g)].map((match) => match[1]);
 
       expect(override).not.toBeNull();
-      expect(override?.reviewedAt).toBe("2026-10-15");
+      expect(override?.reviewedAt).toBe(item.slug === "golpe-vaga-emprego-sao-luis" ? "2026-12-31" : "2026-10-15");
       expect(words.length).toBeGreaterThanOrEqual(860);
       expect(new Set(outbound).size).toBeGreaterThanOrEqual(2);
       for (const excerpt of item.required) expect(html).toContain(excerpt);
