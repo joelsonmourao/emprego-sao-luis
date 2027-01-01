@@ -16,7 +16,12 @@ const page = await getInstitutionalPage(slug);
 // Preserve custom institutional content; correct only the exact legacy overbroad warning.
 const rawContentHtml = slug === "seguranca-candidatos"
   ? page.contentHtml.replace("Nunca pague para participar de processo seletivo.", "Não pague para garantir contratação nem atenda cobranças informais.")
-  : page.contentHtml;
+  : slug === "redacao"
+    ? page.contentHtml.replace(
+        "Textos passam por revisão interna antes da publicação.",
+        "A revisão editorial e a verificação automatizada são processos distintos. Guias preparados por automação identificam essa origem e não receberam revisão factual humana individual; consulte as fontes citadas. Esses guias permanecem sem anúncios."
+      )
+    : page.contentHtml;
 const contentHtml = normalizeEditorialHtml(rawContentHtml, { baseHeadingLevel: 2 });
 const sent = Astro.url.searchParams.get("sent") === "1";
 const protocol = Astro.url.searchParams.get("protocolo");
