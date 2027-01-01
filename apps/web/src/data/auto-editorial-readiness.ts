@@ -30,18 +30,28 @@ const supplements: Record<string, { html: string; sources: string[] }> = {
   }
 };
 
+// Referências oficiais cujo endereço anterior passou a exigir login, retornar 404 ou 503.
+const repairedSources: Record<string, string> = {
+  "https://www.gov.br/cultura/pt-br/assuntos/acoes-programas-e-politicas/sistema-nacional-de-bibliotecas-publicas": "https://www.gov.br/cultura/pt-br/assuntos/programas-acoes-e-atividades/sistema-nacional-de-bibliotecas-publicas-snbp/teste01/sistemas-estaduais-1/maranhao",
+  "https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/atendimento-gov.br/atendimento-presencial/espaco-do-atendente-balcao-gov.br/roteiro-de-atendimento/roteiro-de-atendimento-1/roteiro-para-comecar-e-encerrar-o-atendimento/passo-final-orientacoes-sobre-seguranca": "https://www.gov.br/gestao/pt-br/assuntos/editoria-defeso-eleitoral/cuidados-que-voce-precisa-ter-com-sua-conta-gov.br",
+  "https://portal.mec.gov.br/catalogo-nacional-de-cursos-tecnicos": "https://cnct.mec.gov.br/"
+};
+
 const malformedSine = /&lt;a href=&quot;https:\/\/www\.gov\.br\/pt-br\/servicos\/buscar-emprego-no-sistema-nacional-de-emprego-sine&quot;&gt;([^<]+?)&lt;\/a&gt;/g;
 const sineHref = "https://www.gov.br/pt-br/servicos/buscar-emprego-no-sistema-nacional-de-emprego-sine";
 
 export function applyAutoEditorialReadiness<T extends { slug: string; contentHtml: string; sources: string[] }>(item: T): T {
   const supplement = supplements[item.slug];
-  if (!supplement) return item;
+  const normalizedSources = item.sources.map(source => repairedSources[source] ?? source);
+  const brokenUrls = item.sources.filter(source => source in repairedSources);
+  if (!supplement && !brokenUrls.length) return item;
+  const body = brokenUrls.reduce((html, url) => html.replaceAll(url, repairedSources[url]!), item.contentHtml);
   const corrected = item.slug === "auxiliar-para-conferencia-evidencias-entrevista"
-    ? item.contentHtml.replace(malformedSine, (_match, label: string) => `<a href="${sineHref}" target="_blank" rel="noopener noreferrer">${label}</a>`)
-    : item.contentHtml;
+    ? body.replace(malformedSine, (_match, label: string) => `<a href="${sineHref}" target="_blank" rel="noopener noreferrer">${label}</a>`)
+    : body;
   return {
     ...item,
-    contentHtml: corrected + "\n" + supplement.html,
-    sources: [...new Set([...item.sources, ...supplement.sources])]
+    contentHtml: corrected + (supplement ? "\n" + supplement.html : ""),
+    sources: [...new Set([...normalizedSources, ...(supplement?.sources ?? [])])]
   };
 }
