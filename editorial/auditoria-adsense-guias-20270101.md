@@ -1,0 +1,75 @@
+# Auditoria editorial individual – 1º de janeiro de 2027
+
+Base publicada: `d070dc937bb5b8e54e95df08c78f5c9b4f7fc52e`. Inventário: 155 guias no sitemap (106 históricos, 49 do manifesto automático), cinco notícias. A tabela abaixo registra o exame individual dos 49 itens do manifesto, incluindo um já substituído por revisão editorial de 31/12. Datas, ligações externas, alegações específicas e exemplos foram verificadas em leitura automatizada/editorial assistida. **Não equivale a revisão humana independente nem a certificação de conformidade.** O carregamento publicitário permanece bloqueado nos guias automáticos; nenhuma vaga foi habilitada ou inventada.
+
+## Critérios e resultados
+
+- A primeira etapa comparou 11.935 pares dos 155 textos por shingles de cinco palavras; nenhum passou de 12% Jaccard ou 27% de contenção do menor documento. A análise é interna, não prova ausência de cópia externa. Amostra de busca externa por quatro trechos não mostrou correspondência exata.
+- A consulta HTTP das 35 fontes originalmente catalogadas identificou 30 respostas no conteúdo esperado, uma exigindo login, uma 404 e três 503. Etapa 1 corrigiu URLs de biblioteca, gov.br e MEC. Etapa 2 substitui a referência Funtrab instável pela republicação oficial de 09/06/2026 e atualiza o conteúdo sanitário de laboratório que referia a regulamentação anterior. A indisponibilidade transitória de Planalto não significa revogação da Lei do Estágio.
+- Segunda etapa: 12 guias receberam reforço específico (exercícios distintos, fontes mais precisas e contexto local); outros foram mantidos quando não havia evidência de erro específico. Não houve reescrita em massa para produzir aparência de originalidade.
+- Cada fonte contada é declarada no manifesto antes dos suplementos; palavras aproximadas do texto original, não meta editorial. O teste de regressão confirma links externos clicáveis no conteúdo efetivo. URLs e datas originais preservadas.
+- Referências externas: [Política de conteúdo replicado](https://support.google.com/publisherpolicies/answer/11190248?hl=pt-BR), [Preparação das páginas](https://support.google.com/adsense/answer/7299563?hl=pt-BR). O Google decide a revisão; não há garantia de aprovação.
+
+## Matriz por guia
+
+| Nº | Slug | Palavras originais aprox. | Fontes declaradas | Resultado | Observação |
+|---:|---|---:|---:|---|---|
+| 1 | confirmar-convite-recrutador-whatsapp-seguranca | 700 | 2 | Sem erro específico comprovado | Phishing e convite WhatsApp: alerta ANPD e canal SINE; separa contato apenas identificado de seleção confirmada; exemplo de clínica sem dados reais. |
+| 2 | entrevista-recepcao-clinica-organizacao-atendimento | 735 | 1 | Correção nesta etapa | Recepção clínica: referência ANPD anterior genérica; dados de saúde sensíveis e exercício de agenda anonimizada acrescentados. |
+| 3 | buscar-outro-emprego-trabalhando-por-turnos | 848 | 2 | Sem erro específico comprovado | Busca trabalhando por turnos: tempos de 20/10 minutos explicitamente ilustrativos, SINE/CTPS; referência à ferramenta de acompanhamento deve manter exportação CSV funcional. |
+| 4 | contratos-curtos-curriculo-com-provas | 688 | 1 | Sem erro específico comprovado | Contratos curtos: CTPS usada para confrontar datas, não para fabricar experiência; fonte MTE sobre dúvidas da carteira. |
+| 5 | assistente-de-arquivo-rotina-organizacao-documentos | 700 | 1 | Sem erro específico comprovado | Arquivo: fonte Arquivo Nacional diferencia gestão pública e procedimentos privados; evita afirmar que assistente decide descarte. |
+| 6 | vaga-sem-nome-empresa-como-verificar | 676 | 1 | Correção nesta etapa | Vaga sem empresa: indicação ANPD por si só não verificava empresa; incluiu consulta cadastral e critérios independentes, sem concluir que CNPJ ativo valida oferta. |
+| 7 | estagio-administrativo-sem-experiencia-formal | 628 | 1 | Override anterior | Já possui substituição editorial própria de 31/12/2026 com Lei do Estágio, IEL/CIEE e recursos locais; não alterado neste lote. |
+| 8 | auxiliar-de-cozinha-tarefas-boas-praticas | 627 | 1 | Sem erro específico comprovado | Cozinha: referência Cartilha Anvisa; exemplos de higiene e rotina sem certificação fictícia ou prometer conformidade. |
+| 9 | entrevista-endereco-diferente-do-anuncio-como-verificar | 683 | 1 | Correção nesta etapa | Endereço diferente: guia não presume golpe; acrescentou exemplo local Centro/Turu, checagem CNPJ e separação entre endereço cadastral e real. |
+| 10 | mudar-de-setor-competencias-transferiveis | 777 | 1 | Sem erro específico comprovado | Mudar de setor: CTPS corrige registros de vínculo e datas; experiências informais não são apresentadas como emprego formal. |
+| 11 | operador-telefonia-rotina-registros-entrevista | 742 | 1 | Sem erro específico comprovado | Telefonia: Anatel fonte setorial; ressalva que regras específicas de telecom não se aplicam automaticamente a outras centrais. |
+| 12 | email-recrutamento-suspeito-verificar-remetente | 760 | 1 | Sem erro específico comprovado | E-mail suspeito: CERT.br; orienta confirmar domínio e remetente independente, sem afirmar que toda urgência é fraude. |
+| 13 | referencias-profissionais-recentes-como-organizar | 606 | 1 | Sem erro específico comprovado | Referências: fonte CTPS adequada aos vínculos; sugere pedir autorização para compartilhar contatos e não criar chefia fictícia. |
+| 14 | apoio-em-hotelaria-rotinas-e-entrevista | 580 | 1 | Correção nesta etapa | Hotelaria: CBO não determina atribuições; acrescida ficha de passagem de turno fictícia, sem expor dados de hóspedes. |
+| 15 | salario-variavel-em-vaga-como-esclarecer | 611 | 1 | Correção nesta etapa | Salário variável: fonte alertava fraude, mas não ajudava a comparar propostas; adicionada simulação aritmética, sem piso ou promessa de pagamento. |
+| 16 | intervalo-no-curriculo-como-explicar-honestamente | 641 | 1 | Sem erro específico comprovado | Intervalo no currículo: CTPS para vínculos reais, atividades não formalizadas tratadas separadamente; sem inventar datas. |
+| 17 | assistente-faturamento-conferencia-documentos-rotina | 592 | 1 | Correção nesta etapa | Assistente faturamento: fonte CBO ampla; adicionado exercício com três pedidos e divergência R$ 8, sem orientação tributária. |
+| 18 | vaga-remota-compra-de-equipamento-alertas | 644 | 1 | Sem erro específico comprovado | Vaga remota: alerta Funtrab da Prefeitura de Três Lagoas; distingue custo técnico de cobrança para obter vaga; recomenda pausa e verificação. |
+| 19 | vaga-emprego-horario-transporte-deslocamento | 635 | 1 | Correção nesta etapa | Horário e transporte: fonte federal insuficiente para deslocamento de São Luís; adicionou Bilhete Único municipal e comparativo fictício de custo e tempo. |
+| 20 | auxiliar-inventario-contagem-conferencia-experiencia | 613 | 1 | Correção nesta etapa | Inventário: CBO não prova experiência; acrescentou exercício de contagem cega e referência de segurança NR sem ensinar movimentação de cargas. |
+| 21 | treinamento-recrutamento-fora-canal-oficial-verificar | 670 | 1 | Sem erro específico comprovado | Treinamento fora de canal: alerta Anvisa específico sobre falsos certificados; separa curso legítimo de compra coerciva antes de contratação. |
+| 22 | primeiro-emprego-ensino-medio-evidencias-entrevista | 825 | 2 | Sem erro específico comprovado | Primeiro emprego: Escola Virtual e CBO; atividades escolares estudadas não são vínculo de emprego; exemplos não numéricos fabricados. |
+| 23 | recepcao-escola-perguntas-rotina-entrevista | 827 | 2 | Sem erro específico comprovado | Recepção escolar: ANPD e CBO; dados pessoais, pessoas autorizadas e limite de função; exemplos sem cadastro de alunos reais. |
+| 24 | pedido-cpf-antes-confirmacao-selecao-como-verificar | 819 | 2 | Sem erro específico comprovado | CPF solicitado: ANPD e CERT.br; CPF é dado pessoal; orienta finalidade e verificação independente, sem afirmar ilegalidade automática. |
+| 25 | autonomo-voltar-clt-experiencia-verificavel | 851 | 2 | Sem erro específico comprovado | Autônomo para CLT: CBO e CTPS; separa atividade própria e contrato formal, sem prometer valor de remuneração. |
+| 26 | apoio-biblioteca-rotina-atendimento-entrevista | 818 | 3 | Corrigido na etapa 1 | Biblioteca: link SNBP antes levava a login; corrigido na primeira etapa pela fonte estadual do Maranhão; exemplo Enap não tratado como regra local. |
+| 27 | boleto-treinamento-obrigatorio-recrutamento-verificar | 853 | 3 | Correção nesta etapa | Boleto de treinamento: alerta oficial original retornou 503; nova referência equivalente da Funtrab republicada em Três Lagoas em 09/06/26, e exercício sem pagamento-teste. |
+| 28 | retorno-ao-trabalho-pausa-cuidados-familia-evidencias | 833 | 2 | Sem erro específico comprovado | Retorno após cuidados familiares: CTPS e CBO; atividade familiar não é vínculo; preserva privacidade e distingue habilitação de prática. |
+| 29 | assistente-compras-perguntas-rotina-entrevista | 833 | 2 | Sem erro específico comprovado | Assistente compras: CBO e ANPD; exemplo de cotação fictícia compara unidades e aprovações sem autorizar fornecedor. |
+| 30 | link-encurtado-recrutador-desconhecido-verificar-provas | 807 | 2 | Sem erro específico comprovado | Link encurtado: CERT.br e ANPD; não abrir endereço desconhecido e preservar evidência privada, sem compartilhar credenciais. |
+| 31 | trabalho-noturno-procurar-outra-vaga-evidencias-entrevista | 958 | 2 | Sem erro específico comprovado | Trabalho noturno: CTPS e SINE; organiza descanso e busca, sem inventar direitos ou escala obrigatória. |
+| 32 | reposicao-loja-perguntas-rotina-antes-aceitar | 921 | 2 | Sem erro específico comprovado | Reposição: CBO classificatória e SINE; produtos têm requisitos distintos; considera validade e supervisão sem inventar norma universal. |
+| 33 | convite-entrevista-sem-empresa-provas-verificacao | 942 | 3 | Sem erro específico comprovado | Convite sem empresa: CERT.br, SINE, ANPD; distingue inscrição de contratação, recomenda confirmar convite antes de comparecer. |
+| 34 | curso-tecnico-sem-experiencia-evidencias-entrevista | 918 | 3 | Corrigido na etapa 1 | Curso técnico: link MEC antigo 503 substituído por catálogo oficial CNCT 200 na etapa anterior; explica diferença entre formação e experiência. |
+| 35 | auxiliar-almoxarifado-perguntas-rotina-antes-aceitar | 883 | 3 | Sem erro específico comprovado | Almoxarifado: NR-11 e CBO/SINE; referência pertinente, não atribui ao auxiliar operação sem treinamento. |
+| 36 | pedido-senha-govbr-recrutamento-provas-seguranca | 924 | 3 | Corrigido na etapa 1 | Senha gov.br: fonte anterior 404 substituída por orientação oficial MGI na etapa anterior; 2FA e SINE independentes, nunca compartilhar senha/código. |
+| 37 | mudanca-municipio-grande-ilha-evidencias-entrevista | 959 | 2 | Sem erro específico comprovado | Mudança de município: SINE e Emprega Brasil; região de interesse e deslocamento sem afirmar oportunidade disponível. |
+| 38 | apoio-laboratorio-perguntas-rotina-seguranca-entrevista | 893 | 2 | Correção nesta etapa | Laboratório: referência 2023 desatualizada; RDC 978/2025 substituiu RDC 786/2023, alterações 986/2025 e 1.043/2026 documentadas; exercício sem coleta/diagnóstico. |
+| 39 | promessa-contratacao-apos-pix-provas-verificacao | 913 | 4 | Sem erro específico comprovado | Pix para contratar: Banco Central MED e Polícia Civil AM; não garante devolução, diferencia fraude de desacordo comercial; abordagem prudente. |
+| 40 | migrar-comercio-para-escritorio-evidencias-entrevista | 932 | 1 | Correção nesta etapa | Migrar comércio-escritório: SINE genérico; acrescentou exercício fictício de controle de solicitações e fonte CBO/SETRES. |
+| 41 | atendimento-farmacia-perguntas-rotina-antes-aceitar | 804 | 2 | Correção nesta etapa | Farmácia: Anvisa genérica; fonte oficial genéricos explicita limite farmacêutico na substituição e exercício sem orientação terapêutica. |
+| 42 | uso-indevido-logotipo-empresa-recrutamento-provas | 835 | 3 | Sem erro específico comprovado | Uso de logotipo: CERT.br/ANPD/SINE; marca não valida remetente, evita expor dados e não acusa organização sem evidência. |
+| 43 | jornada-parcial-evidencias-entrevista | 787 | 2 | Sem erro específico comprovado | Jornada parcial: SINE/CTPS; fala de horários e disponibilidade, não estabelece piso, remuneração ou obrigação do empregador. |
+| 44 | assistente-manutencao-predial-perguntas-antes-aceitar | 713 | 2 | Sem erro específico comprovado | Manutenção predial: MTE segurança/SINE; exige esclarecer treinamento e riscos, sem instruções técnicas de equipamento. |
+| 45 | contrato-aplicativo-desconhecido-recrutamento-provas | 758 | 2 | Sem erro específico comprovado | Aplicativo contrato: CERT.br/CTPS; diferença entre serviço oficial e app legítimo privado; não supõe fraude apenas por divergência. |
+| 46 | conciliar-trabalho-estudo-evidencias-entrevista | 646 | 2 | Corrigido na etapa 1 | Conciliar trabalho-estudo: complementado na primeira etapa com semana fictícia e SETRES; não presume horários ou vaga. |
+| 47 | conferencia-mercadorias-perguntas-antes-aceitar | 653 | 2 | Corrigido na etapa 1 | Conferência mercadoria: complementado na primeira etapa com comparação de responsabilidades e NR; sem autorizar equipamento. |
+| 48 | oferta-emprego-escala-incompleta-provas | 665 | 3 | Corrigido na etapa 1 | Oferta escala incompleta: complementado na primeira etapa com registro cronológico e SETRES; não confunde proposta com admissão. |
+| 49 | auxiliar-para-conferencia-evidencias-entrevista | 862 | 1 | Corrigido na etapa 1 | Auxiliar para conferência: dois links quebrados corrigidos e exercício de contagem/conferência acrescentado na primeira etapa. |
+
+## Atualização legislativa adicional
+
+Busca no texto das 106 substituições históricas e dos demais textos automáticos por jornada semanal, 6x1, repouso remunerado e salário mínimo localizou dois guias históricos com orientação anterior à alteração de dezembro de 2026: `escala-6x1-o-que-perguntar` e `trabalhar-fim-de-semana-folga-adicional`. Ambos foram atualizados com dois repousos remunerados de 24h, limite geral de 42h a partir de 16/12/2026, 40h a partir de 16/12/2027 e proteção contra redução salarial, conforme [orientação MTE](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/fim-da-escala-6-x-1/escala-5x2). As exceções específicas são remetidas à fonte oficial; rótulo e termos antigos não são reproduzidos como regra atual. Exemplos ajustados à nova regra, URLs preservadas.
+
+O guia de remuneração variável também registra o salário mínimo nacional de R$ 1.743 vigente desde 01/01/2027, conforme [Decreto 13.219/2026](https://www.in.gov.br/web/dou/-/decreto-n-13.219-de-23-de-dezembro-de-2026-752400372), mantendo a simulação fictícia separada de valores reais da vaga.
+
+## Ainda necessário
+
+A revisão humana individual e a verificação sistemática de similaridade contra toda a web não estão comprovadas. A retenção do AdSense nesses guias é intencional. Esta matriz documenta o trabalho e as limitações; não modifica a condição do painel do Google.
