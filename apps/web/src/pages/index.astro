@@ -91,7 +91,7 @@ const curatedGuides = publishedGuides.filter((item) =>
 const blogArticles = (portalEditorial
   ? curatedGuides
   : [...autoGuides.slice(0,4), ...publishedGuides.filter((item) =>
-      !autoSlugs.has(item.article.slug)
+      !autoGuides.some((auto) => auto.article.slug === item.article.slug)
     )].filter((item) =>
       !isEditorialReviewPending(item.article.type, item.article.slug) ||
       Boolean(getEditorialContentOverride(item.article.slug))

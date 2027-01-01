@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
-import manifest from "../../apps/web/src/data/auto-editorial-manifest.json";
+import { readFileSync } from "node:fs";
+const manifest = JSON.parse(readFileSync(new URL("../../apps/web/src/data/auto-editorial-manifest.json", import.meta.url), "utf8")) as Array<{ slug: string }>;
 import { getEditorialContentOverride } from "../../apps/web/src/data/editorial-content-overrides";
 
 test("guia automático mantém URL pública e fontes legíveis, com exercício local", async ({ page }) => {
