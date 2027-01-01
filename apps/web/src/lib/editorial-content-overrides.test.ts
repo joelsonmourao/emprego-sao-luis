@@ -128,7 +128,7 @@ describe("revisões editoriais substanciais para AdSense", () => {
       const outbound = [...html.matchAll(/href="(https:\/\/[^"]+)"/g)].map((match) => match[1]);
 
       expect(override).not.toBeNull();
-      expect(override?.reviewedAt).toBe("2026-10-15");
+      expect(override?.reviewedAt).toBe(["escala-6x1-o-que-perguntar", "trabalhar-fim-de-semana-folga-adicional"].includes(slug) ? "2027-01-01" : "2026-10-15");
       expect(words.length).toBeGreaterThanOrEqual(550);
       expect(new Set(outbound).size).toBeGreaterThanOrEqual(2);
       expect(outbound.every((url) => /https:\/\/(?:www\.)?(?:gov\.br|planalto\.gov\.br)\//.test(url))).toBe(true);
@@ -520,7 +520,7 @@ describe("revisões editoriais substanciais para AdSense", () => {
       const outbound = [...html.matchAll(/href="(https:\/\/[^"]+)"/g)].map((match) => match[1]);
 
       expect(override).not.toBeNull();
-      expect(override?.reviewedAt).toBe("2026-10-15");
+      expect(override?.reviewedAt).toBe(["escala-6x1-o-que-perguntar", "trabalhar-fim-de-semana-folga-adicional"].includes(item.slug) ? "2027-01-01" : "2026-10-15");
       expect(words.length).toBeGreaterThanOrEqual(item.minimumWords);
       expect(new Set(outbound).size).toBeGreaterThanOrEqual(2);
       for (const excerpt of item.required) expect(html).toContain(excerpt);
@@ -578,7 +578,7 @@ describe("revisões editoriais substanciais para AdSense", () => {
       const outbound = [...html.matchAll(/href="(https:\/\/[^"]+)"/g)].map((match) => match[1]);
 
       expect(override).not.toBeNull();
-      expect(override?.reviewedAt).toBe("2026-10-15");
+      expect(override?.reviewedAt).toBe(["escala-6x1-o-que-perguntar", "trabalhar-fim-de-semana-folga-adicional"].includes(item.slug) ? "2027-01-01" : "2026-10-15");
       expect(words.length).toBeGreaterThanOrEqual(item.minimumWords);
       expect(new Set(outbound).size).toBeGreaterThanOrEqual(2);
       for (const excerpt of item.required) expect(html).toContain(excerpt);
