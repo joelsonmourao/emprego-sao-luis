@@ -64,6 +64,12 @@ Base publicada: `d070dc937bb5b8e54e95df08c78f5c9b4f7fc52e`. Inventário: 155 gui
 | 48 | oferta-emprego-escala-incompleta-provas | 665 | 3 | Corrigido na etapa 1 | Oferta escala incompleta: complementado na primeira etapa com registro cronológico e SETRES; não confunde proposta com admissão. |
 | 49 | auxiliar-para-conferencia-evidencias-entrevista | 862 | 1 | Corrigido na etapa 1 | Auxiliar para conferência: dois links quebrados corrigidos e exercício de contagem/conferência acrescentado na primeira etapa. |
 
+## Atualização legislativa adicional
+
+Busca no texto das 106 substituições históricas e dos demais textos automáticos por jornada semanal, 6x1, repouso remunerado e salário mínimo localizou dois guias históricos com orientação anterior à alteração de dezembro de 2026: `escala-6x1-o-que-perguntar` e `trabalhar-fim-de-semana-folga-adicional`. Ambos foram atualizados com dois repousos remunerados de 24h, limite geral de 42h a partir de 16/12/2026, 40h a partir de 16/12/2027 e proteção contra redução salarial, conforme [orientação MTE](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/fim-da-escala-6-x-1/escala-5x2). As exceções específicas são remetidas à fonte oficial; rótulo e termos antigos não são reproduzidos como regra atual. Exemplos ajustados à nova regra, URLs preservadas.
+
+O guia de remuneração variável também registra o salário mínimo nacional de R$ 1.743 vigente desde 01/01/2027, conforme [Decreto 13.219/2026](https://www.in.gov.br/web/dou/-/decreto-n-13.219-de-23-de-dezembro-de-2026-752400372), mantendo a simulação fictícia separada de valores reais da vaga.
+
 ## Ainda necessário
 
 A revisão humana individual e a verificação sistemática de similaridade contra toda a web não estão comprovadas. A retenção do AdSense nesses guias é intencional. Esta matriz documenta o trabalho e as limitações; não modifica a condição do painel do Google.
