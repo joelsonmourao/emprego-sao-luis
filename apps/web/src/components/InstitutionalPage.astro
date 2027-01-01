@@ -21,7 +21,12 @@ const rawContentHtml = slug === "seguranca-candidatos"
         "Textos passam por revisão interna antes da publicação.",
         "A revisão editorial e a verificação automatizada são processos distintos. Guias preparados por automação identificam essa origem e não receberam revisão factual humana individual; consulte as fontes citadas. Esses guias permanecem sem anúncios."
       )
-    : page.contentHtml;
+    : slug === "cookies"
+      ? page.contentHtml.replace(
+          "No primeiro acesso, o banner permite aceitar todos, recusar não essenciais ou personalizar categorias. Você pode alterar depois pelo link de cookies no rodapé.",
+          "No primeiro acesso, o banner permite aceitar ou recusar em conjunto os cookies de medição e publicidade. A opção Preferências explica as categorias, sem controles individuais. Você pode alterar depois pelo botão Preferências de cookies no rodapé."
+        )
+      : page.contentHtml;
 const contentHtml = normalizeEditorialHtml(rawContentHtml, { baseHeadingLevel: 2 });
 const sent = Astro.url.searchParams.get("sent") === "1";
 const protocol = Astro.url.searchParams.get("protocolo");
@@ -42,13 +47,28 @@ const categories = [
   ["outro", "Outro"]
 ] as const;
 ---
-<BaseLayout title={page.seoTitle} description={page.metaDescription} canonical={page.canonicalPath} breadcrumbs={[{ name: page.title, url: page.canonicalPath }]} pageSchemaType={pageSchemaType} pageSchemaMainEntity={pageSchemaMainEntity}>
+<BaseLayout disableAds title={page.seoTitle} description={page.metaDescription} canonical={page.canonicalPath} breadcrumbs={[{ name: page.title, url: page.canonicalPath }]} pageSchemaType={pageSchemaType} pageSchemaMainEntity={pageSchemaMainEntity}>
   <section class="es-section">
     <div class="es-container max-w-4xl">
       <Breadcrumbs items={[{ name: "Início", url: "/" }, { name: page.title }]} />
       <p class="es-kicker mt-6">Institucional</p>
       <h1 class="font-display mt-2 text-4xl font-black sm:text-5xl">{page.title}</h1>
       <div class="es-prose mt-8 rounded-3xl border border-[var(--brand-border)] bg-[var(--brand-surface)] p-6 sm:p-8" set:html={contentHtml} />
+      {slug === "privacidade" && (
+        <section class="es-prose mt-8 max-w-none" aria-label="Publicidade e serviços do Google">
+          <h2>Publicidade e serviços do Google</h2>
+          <p>Quando a publicidade do Google AdSense está ativa nas páginas e você autoriza cookies opcionais, seu navegador pode compartilhar com o Google o endereço IP, a URL acessada, informações do navegador, cookies e outros identificadores. Google e parceiros de publicidade podem instalar e ler cookies de terceiros, ou usar pixels (web beacons) e tecnologias semelhantes para coletar informações durante a veiculação de anúncios.</p>
+          <p>Esses dados podem ser usados para veicular e medir anúncios, controlar a frequência, detectar fraude e abuso e, conforme as configurações de anúncios e consentimento aplicáveis, personalizar publicidade. Quando ferramentas de análise do Google estão ativadas, informações técnicas também podem ser usadas para medir audiência. Essa coleta pelos provedores é distinta do armazenamento local de IP com hash descrito acima.</p>
+          <p>Saiba mais em <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR">como o Google usa informações de sites e apps parceiros</a> e <a href="https://policies.google.com/technologies/ads?hl=pt-BR">como funciona a publicidade do Google</a>. Consulte a <a href="/cookies">política de cookies</a> e use Preferências de cookies no rodapé para mudar a escolha de cookies opcionais. A leitura dos guias permanece gratuita se você recusar.</p>
+        </section>
+      )}
+      {slug === "cookies" && (
+        <section class="es-prose mt-8 max-w-none" aria-label="Cookies de publicidade de terceiros">
+          <h2>Cookies de publicidade de terceiros</h2>
+          <p>Nas páginas com AdSense ativo, o Google e seus parceiros podem criar e consultar cookies ou usar identificadores, endereço IP e pixels para veicular, medir e proteger os anúncios e, conforme a escolha aplicável, personalizá-los. Veja <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR">o tratamento de informações pelo Google</a> e nossa <a href="/privacidade">política de privacidade</a>.</p>
+          <p>Recusar a medição e publicidade opcionais não impede a leitura do conteúdo. Alterar a preferência no portal não remove automaticamente os cookies já salvos por terceiros; para removê-los ou bloquear cookies de terceiros, use as opções do navegador.</p>
+        </section>
+      )}
       {slug === "seguranca-candidatos" && (
         <section class="es-prose mt-8 max-w-none" aria-label="Verificação de cobranças em seletivos">
           <h2>Taxa de inscrição em seletivo no Maranhão: como conferir?</h2>
