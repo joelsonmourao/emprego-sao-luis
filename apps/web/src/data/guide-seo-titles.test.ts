@@ -5,7 +5,8 @@ describe("reviewed guide SEO titles", () => {
   it.each([
     ["auxiliar-para-conferencia-evidencias-entrevista", "Entrevista para conferente: como mostrar sua experiência"],
     ["oferta-emprego-escala-incompleta-provas", "Oferta de emprego sem escala definida: o que guardar"],
-    ["conferencia-mercadorias-perguntas-antes-aceitar", "Conferente de mercadorias: o que perguntar antes de aceitar"]
+    ["conferencia-mercadorias-perguntas-antes-aceitar", "Conferente de mercadorias: o que perguntar antes de aceitar"],
+    ["golpe-vaga-emprego-sao-luis", "Golpe de vaga em São Luís: como evitar e denunciar"]
   ])("resolves %s to its reviewed title", (slug, title) => {
     expect(resolveGuideSeoTitle(slug, "Título anterior", "Manchete")).toBe(title);
     expect(title.length).toBeLessThanOrEqual(60);
