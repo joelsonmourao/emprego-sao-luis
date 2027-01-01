@@ -74,7 +74,8 @@ const supplements: Record<string, { html: string; sources: string[] }> = {
   },
   "salario-variavel-em-vaga-como-esclarecer": {
     "sources": [
-      "https://www.treslagoas.ms.gov.br/funtrab-alerta-sobre-tentativas-de-golpe-envolvendo-falsas-ofertas-de-emprego/"
+      "https://www.treslagoas.ms.gov.br/funtrab-alerta-sobre-tentativas-de-golpe-envolvendo-falsas-ofertas-de-emprego/",
+      "https://www.in.gov.br/web/dou/-/decreto-n-13.219-de-23-de-dezembro-de-2026-752400372"
     ],
     "html": "<h2>Simule o que muda quando o variável não é garantido</h2><p>Exemplo ilustrativo, sem representar remuneração de mercado: uma proposta fala em R$ 1.800 fixos e até R$ 600 variáveis; outra apresenta R$ 2.100 fixos. Em um mês sem variável, a primeira fica R$ 300 abaixo da segunda; com R$ 300 variáveis, empatam; no teto hipotético, a primeira fica R$ 300 acima. Isso não calcula descontos, piso aplicável, comissão real ou remuneração líquida. O salário mínimo nacional vigente desde 1º de janeiro de 2027 é R$ 1.743, conforme o <a href=\"https://www.in.gov.br/web/dou/-/decreto-n-13.219-de-23-de-dezembro-de-2026-752400372\" target=\"_blank\" rel=\"noopener noreferrer\">Decreto nº 13.219/2026</a>; a categoria e a modalidade contratual podem ter condições próprias.</p><p>Peça ao recrutador quatro informações concretas: valor fixo, regra de apuração, período considerado e condições de pagamento. Anote o que está confirmado e o que é somente projeção, sem assumir que o teto será sempre alcançado. Se aparecer pedido de cobrança para acessar a vaga, o <a href=\"https://www.treslagoas.ms.gov.br/funtrab-alerta-sobre-tentativas-de-golpe-envolvendo-falsas-ofertas-de-emprego/\" target=\"_blank\" rel=\"noopener noreferrer\">alerta oficial da Funtrab</a> documenta casos específicos e orienta confirmação por canal independente.</p>"
   },
