@@ -76,15 +76,27 @@ const [newsArticles, publishedGuides] = await Promise.all([
   listPublishedArticles(6, undefined, "NEWS"),
   listPublishedArticles(24, undefined, ["GUIDE", "DATA_REPORT"])
 ]);
-const autoGuides = listAutoEditorialArticles(4)
+// Automação editorial é acessível no catálogo próprio do blog, com aviso e sem
+// anúncios no artigo. Na revista editorial, não ocupa os destaques da redação.
+const autoCatalog = listAutoEditorialArticles();
+const autoSlugs = new Set(autoCatalog.map((item) => item.slug));
+const autoGuides = portalEditorial ? [] : autoCatalog.slice(0,4)
   .map((item) => findAutoEditorialArticle(item.slug))
   .filter((item): item is NonNullable<typeof item> => Boolean(item));
-const blogArticles = [...autoGuides, ...publishedGuides.filter((item) =>
-  !autoGuides.some((auto) => auto.article.slug === item.article.slug)
-)].filter((item) =>
-  !isEditorialReviewPending(item.article.type, item.article.slug) ||
-  Boolean(getEditorialContentOverride(item.article.slug))
-).sort((a,b) => (b.article.publishedAt?.getTime() || 0) - (a.article.publishedAt?.getTime() || 0)).slice(0,4);
+const curatedGuides = publishedGuides.filter((item) =>
+  Boolean(getEditorialContentOverride(item.article.slug)) ||
+  (!isEditorialReviewPending(item.article.type, item.article.slug) &&
+    !autoSlugs.has(item.article.slug))
+);
+const blogArticles = (portalEditorial
+  ? curatedGuides
+  : [...autoGuides.slice(0,4), ...publishedGuides.filter((item) =>
+      !autoGuides.some((auto) => auto.article.slug === item.article.slug)
+    )].filter((item) =>
+      !isEditorialReviewPending(item.article.type, item.article.slug) ||
+      Boolean(getEditorialContentOverride(item.article.slug))
+    ))
+  .sort((a,b) => (b.article.publishedAt?.getTime() || 0) - (a.article.publishedAt?.getTime() || 0)).slice(0,4);
 const verifiedNewsArticles = newsArticles.filter((item) =>
   !isEditorialReviewPending("NEWS", item.article.slug) ||
   Boolean(getNewsEditorialOverride(item.article.slug))
@@ -150,6 +162,13 @@ const homeDescription = portalEditorial
                     <span>Explorar conteúdo <span aria-hidden="true">↗</span></span>
                   </span>
                 </a>
+              ) : featuredGuide ? (
+                <a class="es-magazine-text-feature" href={articlePublicPath(featuredGuide.article.type, featuredGuide.article.slug)}>
+                  <span class="es-kicker">LEITURA EM DESTAQUE</span>
+                  <strong class="font-display">{featuredGuide.article.title}</strong>
+                  {featuredGuide.article.excerpt && <span class="es-magazine-text-description">{featuredGuide.article.excerpt}</span>}
+                  <span class="es-magazine-text-action" aria-hidden="true">Ler guia ↗</span>
+                </a>
               ) : (
                 <div class="es-magazine-cover-fallback">
                   <span>ES / Editorial</span>
@@ -187,7 +206,7 @@ const homeDescription = portalEditorial
                 <a href={articlePublicPath(featuredNews.article.type, featuredNews.article.slug)}>
                   {featuredNews.article.coverImageUrl ? (
                     <img src={featuredNews.article.coverImageUrl} alt={featuredNews.article.coverImageAlt ?? featuredNews.article.title} width="850" height="510" loading="lazy" decoding="async" />
-                  ) : <div class="es-magazine-news-placeholder" aria-hidden="true">ES / NOTÍCIAS</div>}
+                  ) : null}
                   <div class="es-magazine-news-feature-content">
                     <p>NOTÍCIA EM DESTAQUE</p>
                     <h3 class="font-display">{featuredNews.article.title}</h3>
@@ -262,7 +281,7 @@ const homeDescription = portalEditorial
                 {blogArticles.slice(1).map(({ article }, index) => (
                   <article class="es-magazine-guide-small">
                     <a href={articlePublicPath(article.type, article.slug)}>
-                      {article.coverImageUrl ? <img src={article.coverImageUrl} alt={article.coverImageAlt ?? article.title} width="168" height="138" loading="lazy" decoding="async" /> : <div class="es-magazine-guide-placeholder" aria-hidden="true">ES</div>}
+                      {article.coverImageUrl ? <img src={article.coverImageUrl} alt={article.coverImageAlt ?? article.title} width="168" height="138" loading="lazy" decoding="async" /> : null}
                       <div>
                         <span>LEITURA 0{index + 2}</span>
                         <h3 class="font-display">{article.title}</h3>

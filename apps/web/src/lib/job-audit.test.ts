@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { assessJobQuality, type JobAuditRow } from "./job-audit";
 
 function row(overrides: Record<string, unknown> = {}, rowOverrides: Partial<JobAuditRow> = {}): JobAuditRow {
@@ -17,11 +17,20 @@ function row(overrides: Record<string, unknown> = {}, rowOverrides: Partial<JobA
 
 describe("job audit", () => {
   it("aceita uma vaga completa e compatível com JobPosting", () => {
-    const result = assessJobQuality(row(), 1, new Date("2026-08-01"));
-    expect(result.complete).toBe(true);
-    expect(result.locationStatus).toBe("VALIDADA");
-    expect(result.salaryStatus).toBe("VALIDADO");
-    expect(result.jobPostingCompatible).toBe(true);
+    // The JobPosting validator uses the current clock; pin it to the
+    // audit fixture's reference date so this valid job never ages out in CI.
+    vi.useFakeTimers();
+    try {
+      const now = new Date("2026-08-01");
+      vi.setSystemTime(now);
+      const result = assessJobQuality(row(), 1, now);
+      expect(result.complete).toBe(true);
+      expect(result.locationStatus).toBe("VALIDADA");
+      expect(result.salaryStatus).toBe("VALIDADO");
+      expect(result.jobPostingCompatible).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("sinaliza salário suspeito, localização inválida, expiração e candidatura ausente", () => {

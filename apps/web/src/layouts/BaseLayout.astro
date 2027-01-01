@@ -26,6 +26,7 @@ interface Props {
   pageSchemaMainEntity?: Record<string, unknown> | undefined;
   schemas?: Array<Record<string, unknown>>;
   disableSeoGraph?: boolean;
+  disableAds?: boolean;
 }
 
 const identity = await getVisualIdentity();
@@ -33,7 +34,7 @@ const brand = await getBrandIdentity();
 const seo = await getSeoSettings();
 const integrations = await getSiteIntegrations();
 const stagingLike = isStagingLikeEnvironment();
-const { title, description = seo.defaultDescription, robots = seo.robotsDefault, canonical, ogImage = identity.ogImageUrl ?? seo.og.image, breadcrumbs, noindex = false, pageSchemaType = "WebPage", pageSchemaMainEntity, schemas = [], disableSeoGraph = false } = Astro.props;
+const { title, description = seo.defaultDescription, robots = seo.robotsDefault, canonical, ogImage = identity.ogImageUrl ?? seo.og.image, breadcrumbs, noindex = false, pageSchemaType = "WebPage", pageSchemaMainEntity, schemas = [], disableSeoGraph = false, disableAds = false } = Astro.props;
 const pageTitle = title.includes(seo.titleSuffix) ? title : `${title} — ${seo.titleSuffix}`;
 const runtimeSite = getRuntimeSiteUrl(Astro.site);
 const siteUrl = runtimeSite.toString();
@@ -60,7 +61,7 @@ const adsenseClientId =
 const adsWanted = integrations.persisted
   ? integrations.adsenseEnabled
   : integrations.adsenseEnabled || import.meta.env.PUBLIC_ADSENSE_ENABLED === "true";
-const adsEnabled = !stagingLike && !noindex && !/\bnoindex\b/i.test(robots) && adsWanted && Boolean(adsenseClientId) && consentOk;
+const adsEnabled = !disableAds && !stagingLike && !noindex && !/\bnoindex\b/i.test(robots) && adsWanted && Boolean(adsenseClientId) && consentOk;
 
 const ga4Id = integrations.ga4MeasurementId.trim();
 const gtmId = integrations.gtmContainerId.trim().toUpperCase();

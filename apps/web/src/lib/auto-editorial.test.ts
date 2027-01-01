@@ -30,6 +30,17 @@ describe("Agenda editorial automática com proteção contra publicação premat
     expect(src).not.toContain("api.openai.com");
     expect(src).not.toContain("delete from");
   });
+  it("corrige fontes escapadas, conserva agenda e acrescenta exercícios locais sem monetização automática", () => {
+    const items = listAutoEditorialArticles(undefined, new Date("2027-01-01T12:00:00Z"));
+    expect(items.length).toBeGreaterThanOrEqual(49);
+    const guide = items.find(item => item.slug === "auxiliar-para-conferencia-evidencias-entrevista")!;
+    expect(guide.contentHtml).not.toContain("&lt;a href=");
+    expect(guide.contentHtml).toContain("diferença entre contagem e conferência");
+    expect(guide.contentHtml).toContain("https://www.trabalho.ma.gov.br/programas-ou-campanhas/sistema-nacional-de-emprego-sine");
+    for (const item of items) expect(item.contentHtml).toMatch(/<a[^>]+href="https?:\/\//);
+    expect(read("apps/web/src/pages/blog/[slug].astro")).toContain("disableAds={editorialAdsDisabled}");
+    expect(read("apps/web/src/layouts/BaseLayout.astro")).toContain("const adsEnabled = !disableAds");
+  });
   it("o site separa automaticamente publicação programada de rascunhos bloqueados", () => {
     const page = read("apps/web/src/pages/blog/[slug].astro");
     const blog = read("apps/web/src/pages/blog/index.astro");

@@ -1,8 +1,9 @@
-export type NewsEditorialOverride = { reviewedAt: string; contentHtml: string };
+export type NewsEditorialOverride = { reviewedAt: string; contentHtml: string; seoTitle?: string };
 
 /** Revisões factuais com fontes primárias. A data original de publicação é preservada. */
 const overrides: Record<string, NewsEditorialOverride> = {
   "vagas-hotelaria-temporada-sao-luis": {
+    seoTitle: "Seleção em hotelaria em São Luís: o que conferir",
     reviewedAt: "2026-10-13",
     contentHtml: `
 <p><strong>Revisão editorial de 13/10/2026.</strong> Esta reportagem de serviço explica como avaliar uma seleção em hotelaria em São Luís. Ela <strong>não anuncia vagas abertas</strong>, não estima quantidade de contratações e não afirma que uma empresa esteja recrutando. Uma oportunidade só deve ser tratada como atual depois da conferência do anúncio, da data e do canal responsável.</p>
@@ -33,6 +34,7 @@ const overrides: Record<string, NewsEditorialOverride> = {
     `.trim()
   },
   "contrato-temporario-temporada-direitos": {
+    seoTitle: "Contrato temporário: o que conferir antes de assinar",
     reviewedAt: "2026-10-13",
     contentHtml: `
 <p><strong>Revisão editorial de 13/10/2026.</strong> Este conteúdo organiza perguntas para a leitura de um contrato temporário. Não identifica o vínculo de uma vaga específica e não substitui orientação jurídica individual. A palavra “temporário” num anúncio não basta para saber quem será o empregador nem qual regra será usada.</p>
@@ -71,6 +73,7 @@ const overrides: Record<string, NewsEditorialOverride> = {
     `.trim()
   },
   "feriado-ponto-facultativo-sao-luis": {
+    seoTitle: "Feriado ou ponto facultativo em São Luís: o que muda",
     reviewedAt: "2026-10-13",
     contentHtml: `
 <p><strong>Revisão editorial de 13/10/2026.</strong> Feriado e ponto facultativo não são expressões equivalentes. Esta página ensina a verificar a norma e a escala aplicáveis em São Luís; ela não substitui a comunicação da empresa, a convenção coletiva ou orientação jurídica sobre um caso individual.</p>
@@ -105,6 +108,7 @@ const overrides: Record<string, NewsEditorialOverride> = {
     `.trim()
   },
   "decimo-terceiro-salario-pagamento-clt": {
+    seoTitle: "13º salário: o que conferir no holerite",
     reviewedAt: "2026-10-13",
     contentHtml: `
 <p><strong>Revisão editorial de 13/10/2026.</strong> Este explicativo ajuda o trabalhador a conferir documentos do décimo terceiro salário. Ele não calcula valor individual e não afirma que determinada empresa já pagou ou deixou de pagar. Datas de admissão, remuneração e componentes do vínculo precisam ser analisados nos comprovantes reais.</p>
@@ -144,6 +148,7 @@ const overrides: Record<string, NewsEditorialOverride> = {
     `.trim()
   },
   "imposto-de-renda-2026-trabalhador-clt": {
+    seoTitle: "IR 2026 para trabalhador CLT: como evitar golpes",
     reviewedAt: "2026-10-13",
     contentHtml: `
 <p><strong>Atualização editorial de 13/10/2026.</strong> O prazo regular da declaração do IRPF 2026 <strong>já terminou</strong>. Segundo a <a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/perguntas-frequentes/imposto-de-renda/dirpf/declaracao/prazo" target="_blank" rel="noopener noreferrer">Receita Federal</a>, a entrega ocorreu de 23 de março a 29 de maio de 2026. O exercício de 2026 considera informações do ano-calendário de 2025. Este texto não substitui atendimento contábil ou orientação individual.</p>
@@ -186,4 +191,13 @@ const overrides: Record<string, NewsEditorialOverride> = {
 
 export function getNewsEditorialOverride(slug: string): NewsEditorialOverride | null {
   return overrides[slug] ?? null;
+}
+
+/** Títulos descritivos da versão revisada; o layout aplica a marca uma única vez. */
+export function resolveNewsSeoTitle(
+  slug: string,
+  storedTitle: string | null | undefined,
+  headline: string
+): string {
+  return getNewsEditorialOverride(slug)?.seoTitle ?? (storedTitle?.trim() || headline);
 }
