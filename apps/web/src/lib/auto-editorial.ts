@@ -1,4 +1,5 @@
 import manifest from "../data/auto-editorial-manifest.json";
+import { applyAutoEditorialReadiness } from "../data/auto-editorial-readiness";
 import { presentEditorialImages } from "./public-editorial-images";
 export type AutoEditorialItem = {
   slug: string;type:"GUIDE";title:string;excerpt:string;contentHtml:string;
@@ -18,6 +19,7 @@ const valid = (x:AutoEditorialItem) =>
 
 export function listAutoEditorialArticles(limit?:number,now=new Date()) {
   const visible=all.filter(x=>valid(x) && Date.parse(x.publishedAt)<=now.getTime())
+    .map(applyAutoEditorialReadiness)
     .sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
   return limit == null ? visible : visible.slice(0,limit);
 }
