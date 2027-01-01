@@ -101,6 +101,8 @@ for(const day of plan.days){
       if((body.match(/^## /gm)||[]).length<3)fail.push("menos de 3 seções");
       if(!meta.excerpt||meta.excerpt.length<55)fail.push("resumo insuficiente");
       if(sources.length<1||sources.some(s=>!/^https:\/\/[a-z0-9.-]+(?:\/|$)/i.test(s)))fail.push("fontes ausentes ou inseguras");
+      const contentHtml = markdownToHtml(body);
+      if (!/<a[^>]+href="https:\/\//.test(contentHtml) || /&lt;a\s+href=/i.test(contentHtml)) fail.push("link de fonte não renderizado: use Markdown seguro");
       const paragraphs=body.split(/\r?\n\s*\r?\n/).filter(s=>s.length>100).map(s=>slugify(s.slice(0,200)));
       if(new Set(paragraphs).size!==paragraphs.length)fail.push("parágrafos repetidos");
       const shared=paragraphs.filter(x=>x.length>75&&verifiedParagraphs.has(x));
@@ -114,7 +116,7 @@ for(const day of plan.days){
       paragraphs.filter(x=>x.length>75).forEach(x=>verifiedParagraphs.add(x));
       accepted.push({
         slug:post.slug,type:"GUIDE",title:meta.title,excerpt:meta.excerpt,primaryKeyword:meta.primary_keyword||"",
-        contentHtml:markdownToHtml(body),sources,
+        contentHtml,sources,
         publishedAt:new Date(Date.UTC(y,m-1,d,hour+3)).toISOString(),
         coverImageUrl:"/covers/auto-editorial/"+post.slug+".webp",
         coverImageAlt:"Ilustração gráfica original do artigo: "+post.workingTitle,
